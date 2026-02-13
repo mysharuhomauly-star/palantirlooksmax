@@ -3,41 +3,112 @@
 <head>
   <title>Mandible Labs</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="manifest.json">
+
   <style>
     body {
       font-family: Arial, sans-serif;
+      background: #ffffff;
       text-align: center;
-      background: white;
-      margin-top: 50px;
+      padding: 20px;
     }
+
+    h1 {
+      color: #58cc02;
+    }
+
+    .card {
+      background: #f4f4f4;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+
     button {
-      padding: 15px 25px;
-      font-size: 18px;
-      background-color: #58cc02;
+      padding: 12px 20px;
+      margin: 8px;
       border: none;
       border-radius: 10px;
+      font-size: 16px;
+      background-color: #58cc02;
       color: white;
     }
-    #result {
-      margin-top: 20px;
-      font-size: 20px;
+
+    .progress-bar {
+      height: 20px;
+      background: #ddd;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #58cc02;
+      border-radius: 10px;
+    }
+
+    .small {
+      font-size: 11px;
+      opacity: 0.4;
+      margin-top: 30px;
     }
   </style>
 </head>
 <body>
 
-  <h1>Mandible Optimization</h1>
-  <p>Day 27</p>
+  <h1>Mandible</h1>
+  <p>Day <span id="day">27</span></p>
 
-  <button onclick="optimize()">Start Optimization</button>
+  <div class="card">
+    <h3>Lesson 1: Tongue Placement</h3>
+    <p>Where should the tongue rest?</p>
 
-  <div id="result"></div>
+    <button onclick="answer()">On the hard palate</button>
+    <button onclick="answer()">On the floor of the mouth</button>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+
+  <p id="status"></p>
+
+  <p>Total SMF: <span id="smf">0</span></p>
+  <p>Streak: <span id="streak">0</span> days</p>
+
+  <p class="small">Build v0.27.3-beta</p>
 
   <script>
-    function optimize() {
-      document.getElementById("result").innerText =
-        "Daily Facial Compliance Achieved. +15 SMF.";
-      console.log("Internal Build 0.27 Active.");
+    let smf = parseInt(localStorage.getItem("smf")) || 0;
+    let streak = parseInt(localStorage.getItem("streak")) || 0;
+    let progress = 0;
+
+    document.getElementById("smf").innerText = smf;
+    document.getElementById("streak").innerText = streak;
+
+    function answer() {
+      progress += 50;
+      smf += 15;
+
+      if (progress >= 100) {
+        progress = 100;
+        streak += 1;
+        document.getElementById("status").innerText =
+          "Daily Facial Compliance Achieved.";
+      } else {
+        document.getElementById("status").innerText =
+          "Correct. Continue optimization.";
+      }
+
+      document.getElementById("progress").style.width = progress + "%";
+      document.getElementById("smf").innerText = smf;
+      document.getElementById("streak").innerText = streak;
+
+      localStorage.setItem("smf", smf);
+      localStorage.setItem("streak", streak);
+
+      console.log("Mandible Labs Internal Build 0.27 Active.");
     }
   </script>
 
